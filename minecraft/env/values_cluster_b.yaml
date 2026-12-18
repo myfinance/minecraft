@@ -1,0 +1,9 @@
+master_ip: 192.168.100.85
+
+minecraft:
+  replicaCount: 0
+  persistence:
+    createPvc: true
+    storageClassName: longhorn-ssd
+    size: 20Gi
+    volumeName: dr-minecraft-data-pvc

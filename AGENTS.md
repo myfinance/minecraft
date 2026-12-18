@@ -7,8 +7,9 @@ Standalone GitOps Helm chart repository (branch `dev`) for the PaperMC Minecraft
 Follows the same 3-layer Helm values convention as `mfdeployment`:
 - `minecraft/Chart.yaml` — Helm chart metadata (`minecraft` v1.0.0, PaperMC).
 - `minecraft/values.yaml` — Default server settings (`type: PAPER`, `version: LATEST`, `memory: 4G`, `difficulty`, `mode`, `pvp`, `maxPlayers`, `ops`, `whitelist`, `LoadBalancer` on port `25565`, `20Gi` PVC on `longhorn-ssd`).
-- `minecraft/env/values_cluster_a.yaml` — Cluster A overrides (`master_ip: 192.168.100.81`, storage/replicas).
-- `minecraft/versions/versions_cluster_a.yaml` — Container image tag (`docker.io/itzg/minecraft-server:java25`).
+- `minecraft/env/values_cluster_a.yaml` — Cluster A overrides (`master_ip: 192.168.100.81`, `replicaCount: 1`).
+- `minecraft/env/values_cluster_b.yaml` — Cluster B DR standby overrides (`master_ip: 192.168.100.85`, `replicaCount: 0`, static `volumeName: dr-minecraft-data-pvc`).
+- `minecraft/versions/versions_cluster_a.yaml` & `versions_cluster_b.yaml` — Container image tag (`docker.io/itzg/minecraft-server:java25`).
 - `minecraft/templates/` — `deployment.yaml`, `service.yaml` (MetalLB LoadBalancer at `192.168.100.33:25565`), `pvc.yaml` (`minecraft-data-pvc`).
 
 ## Guardrails
@@ -26,4 +27,5 @@ Follows the same 3-layer Helm values convention as `mfdeployment`:
   ```
 
 ## Specs & Maintenance
-- Update this `AGENTS.md` and `README.md` whenever server settings, cluster values, image versions, or networking/storage configuration change.
+- **Living Specifications:** See [specs/README.md](./specs/README.md) and [specs/server-deployment.md](./specs/server-deployment.md).
+- Update `specs/*.md`, this `AGENTS.md`, and `README.md` whenever server settings, cluster values, image versions, or networking/storage configuration change.
